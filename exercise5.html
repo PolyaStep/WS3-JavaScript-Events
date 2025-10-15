@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dynamic Event Listeners</title>
+  <style>
+    .box { padding: 8px; border: 1px solid #ddd; min-height: 1.8rem; margin-top: 8px; }
+    button { margin-right: 8px; }
+  </style>
+</head>
+<body>
+  <h1 id="title">Click me!</h1>
+  <button id="addBtn">Add Listener</button>
+  <button id="removeBtn">Remove Listener</button>
+  <div id="status" class="box">No listener attached yet.</div>
+  <script>
+    const titleEl  = document.getElementById("title");
+    const addBtn   = document.getElementById("addBtn");
+    const removeBtn= document.getElementById("removeBtn");
+    const statusEl = document.getElementById("status");
+    function sayHello() {
+      statusEl.textContent = "H1 clicked → Hello, World!";
+    }
+    let isAttached = false;
+    function attach() {
+      if (isAttached) {
+        statusEl.textContent = "Listener already attached.";
+        return;
+      }
+      titleEl.addEventListener("click", sayHello);
+      isAttached = true;
+      statusEl.textContent = "Listener attached. Click the H1!";
+    }
+    function detach() {
+      if (!isAttached) {
+        statusEl.textContent = "No listener to remove.";
+        return;
+      }
+      titleEl.removeEventListener("click", sayHello);
+      isAttached = false;
+      statusEl.textContent = "Listener removed.";
+    }
+    addBtn.addEventListener("click", attach);
+    removeBtn.addEventListener("click", detach);
+  </script>
+</body>
+</html>

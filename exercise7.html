@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Browser Compatibility</title>
+  <style>
+    button { padding: 10px 16px; font-size: 1rem; cursor: pointer; }
+    .info { margin-top: 10px; border: 1px solid #ccc; padding: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Browser Compatibility Example</h1>
+  <button id="compatBtn">Compatible Click</button>
+  <div id="output" class="info">Waiting for click...</div>
+  <script>
+    const btn = document.getElementById("compatBtn");
+    const output = document.getElementById("output");
+    function compatClick() {
+      output.textContent = "Compatible! The click event worked!";
+    }
+    if (window.addEventListener) {
+      btn.addEventListener("click", compatClick);
+      output.innerHTML += "<br>Using addEventListener (modern method).";
+    } else if (window.attachEvent) {
+      btn.attachEvent("onclick", compatClick);
+      output.innerHTML += "<br>Using attachEvent (legacy IE method).";
+    } else {
+      output.innerHTML += "<br>⚠️ No supported event model detected!";
+    }
+  </script>
+</body>
+</html>

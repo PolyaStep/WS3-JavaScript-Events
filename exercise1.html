@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My HTML Practice Example</title>
+</head>
+<body onload="pageLoaded()">
+  <h1>The Great Event</h1>
+  <label>Hello Planet Earth!</label>
+  <input type="text" id="nameInput" onchange="showChange()">
+  <button onclick="sayHello()">Click me!</button>
+  <p id="hoverText" onmouseover="highlight(this)" onmouseout="resetColor(this)">
+    Hover over this text!
+  </p>
+  <script>
+    function pageLoaded() {
+      document.body.innerHTML += "<p>Page fully loaded!</p>";
+    }
+    function showChange() {
+      alert("You changed the input!");
+    }
+    function sayHello() {
+      alert("Button was clicked!");
+    }
+    function highlight(element) {
+      element.style.color = "red";
+    }
+    function resetColor(element) {
+      element.style.color = "black";
+    }
+  </script>
+</body>
+</html>

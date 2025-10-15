@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Common JS Events</title>
+  <style>
+    .box { padding: 8px; border: 1px solid #ddd; min-height: 1.8rem; margin-top: 8px; }
+    img { max-width: 220px; display: block; margin-top: 8px; }
+  </style>
+</head>
+<body onload="handleLoad()">
+  <h1>Common Events Demo</h1>
+  <div id="loadMsg" class="box"></div>
+  <label>
+    Pick an option:
+    <select onchange="handleChange(this)">
+      <option value="">-- choose --</option>
+      <option>Option 1</option>
+      <option>Option 2</option>
+      <option>Option 3</option>
+    </select>
+  </label>
+  <div id="changeMsg" class="box"></div>
+  <p>Hover the image to swap it:</p>
+  <img
+    src="image.jpg"
+    alt="Hover to swap"
+    onmouseover="this.dataset.orig=this.src; this.src='hover.jpg';"
+    onmouseout="this.src=this.dataset.orig"
+  />
+  <p>Type in the input (shows last key pressed):</p>
+  <input type="text" placeholder="Start typing…" onkeydown="handleKeydown(event)" />
+  <div id="keyMsg" class="box"></div>
+
+  <script>
+    function handleLoad() {
+      document.getElementById("loadMsg").textContent = "Page loaded (onload fired).";
+    }
+    function handleChange(selectEl) {
+      const value = selectEl.value || "(nothing selected)";
+      document.getElementById("changeMsg").textContent = `Selection changed to: ${value}`;
+    }
+    function handleKeydown(e) {
+      document.getElementById("keyMsg").textContent =
+        `Key down: "${e.key}" (code: ${e.code})`;
+    }
+  </script>
+</body>
+</html>

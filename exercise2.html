@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Event List</title>
+</head>
+<body>
+  <h1>Handling Events with HTML Attributes</h1>
+  <input type="text" placeholder="Click here" onfocus="alert('You focused on the input!')">
+  <input type="text" placeholder="Then click away" onblur="alert('Input lost focus!')">
+  <form onsubmit="alert('Form submitted successfully!'); return false;">
+    <input type="text" placeholder="Enter your name">
+    <button type="submit">Submit</button>
+  </form>
+  <button onclick="alert('Button clicked!')">Click Me</button>
+  <p onmouseover="this.style.color='green'" onmouseout="this.style.color='black'">
+    Hover over this text to change the color!
+  </p>
+</body>
+</html>

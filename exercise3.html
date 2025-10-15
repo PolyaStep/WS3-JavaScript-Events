@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Named Functions for Events</title>
+</head>
+<body>
+  <h1>Named Function Demo</h1>
+  <p>Click any control to show browser info:</p>
+  <button onclick="showBrowserInfo()">Show Info (Button)</button>
+  <a href="#" onclick="showBrowserInfo(); return false;">Show Info (Link)</a>
+  <p onmouseover="showBrowserInfo()" style="display:inline-block; padding:4px; border:1px dashed #aaa; cursor:pointer;">
+    Hover here to show info
+  </p>
+  <h2>Output</h2>
+  <div id="demo" style="padding:8px; border:1px solid #ddd; min-height:2.5rem;"></div>
+  <script>
+    function showBrowserInfo() {
+      const info = [
+        `App Name: ${navigator.appName}`,
+        `Code Name: ${navigator.appCodeName}`,
+        `User Agent: ${navigator.userAgent}`,
+        `Platform: ${navigator.platform}`,
+        `Language: ${navigator.language}`
+      ].join("<br>");
+      document.getElementById("demo").innerHTML = info;
+    }
+  </script>
+</body>
+</html>
+
